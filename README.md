@@ -48,6 +48,16 @@ ng build
 npx vercel --prod
 # Output dir: dist/101508552-lab-test2-comp3133/browser
 ```
+url: https://101508552-lab-test2-comp3133-6la5nc9hw-rishamsandhuus-projects.vercel.app/missions
+
+## Screenshots
+
+<img width="1512" height="982" alt="Screenshot 2026-04-08 at 1 19 12 PM" src="https://github.com/user-attachments/assets/21144168-69f4-4e68-9d8a-3d0d60c08e5f" />
+<img width="1512" height="982" alt="Screenshot 2026-04-08 at 1 19 17 PM" src="https://github.com/user-attachments/assets/71b60c79-da19-440a-b90a-b0ec943f4589" />
+<img width="1512" height="982" alt="Screenshot 2026-04-08 at 1 19 23 PM" src="https://github.com/user-attachments/assets/9fd63361-5e35-44dd-a9a1-d7e93c0c224a" />
+<img width="1512" height="982" alt="Screenshot 2026-04-08 at 1 19 31 PM" src="https://github.com/user-attachments/assets/32960d39-a621-4c1f-95aa-fe787a2b4aae" />
+
+
 
 ---
 
