@@ -1,0 +1,71 @@
+<div class="view-header">
+  <h1 class="view-title">SpaceX Mission Launch List</h1>
+  <p class="view-subtitle">All launches from the SpaceX fleet</p>
+</div>
+
+@if (loading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading missions...</p>
+  </div>
+}
+
+@if (error()) {
+  <div class="fetch-error">
+    <span>⚠️</span> {{ error() }}
+  </div>
+}
+
+@if (!loading() && !error()) {
+  <div class="launch-list">
+    @for (mission of missions(); track mission.flight_number) {
+      <div class="launch-row" [routerLink]="['/missions', mission.flight_number]">
+        <div class="emblem-wrap">
+          @if (mission.links.mission_patch_small) {
+            <img [src]="mission.links.mission_patch_small" [alt]="mission.mission_name" class="emblem" />
+          } @else {
+            <div class="emblem-empty">🚀</div>
+          }
+        </div>
+
+        <div class="row-identity">
+          <div class="launch-name">{{ mission.mission_name }}</div>
+          <div class="row-sub">
+            <span class="flight-num">#{{ mission.flight_number }}</span>
+            <span class="year-tag">{{ mission.launch_year }}</span>
+          </div>
+        </div>
+
+        <div class="vehicle-line">
+          <span class="hl">{{ mission.rocket.rocket_name }}</span>
+          <span class="sep">·</span>
+          <span>{{ mission.rocket.rocket_type }}</span>
+        </div>
+
+        @if (mission.details) {
+          <p class="launch-summary">{{ mission.details }}</p>
+        }
+
+        <div class="outcome-pill" [class]="getStatusClass(mission.launch_success)">
+          @switch (mission.launch_success) {
+            @case (true) { ✓ Success }
+            @case (false) { ✗ Failed }
+            @default { ? Unknown }
+          }
+        </div>
+
+        <div class="resource-links">
+          @if (mission.links.article_link) {
+            <a [href]="mission.links.article_link" target="_blank" class="ext-link" (click)="$event.stopPropagation()">Article</a>
+          }
+          @if (mission.links.wikipedia) {
+            <a [href]="mission.links.wikipedia" target="_blank" class="ext-link" (click)="$event.stopPropagation()">Wiki</a>
+          }
+          @if (mission.links.video_link) {
+            <a [href]="mission.links.video_link" target="_blank" class="ext-link" (click)="$event.stopPropagation()">Video</a>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,83 @@
+@if (loading()) {
+  <div class="loading-state"><div class="spinner"></div><p>Loading mission details...</p></div>
+}
+@if (error()) {
+  <div class="fetch-error">⚠️ {{ error() }}</div>
+}
+@if (mission(); as m) {
+  <a routerLink="/missions" class="nav-back">← Back to Missions</a>
+  <div class="detail-panel">
+    <div class="panel-lead">
+      @if (m.links.mission_patch_small) {
+        <img [src]="m.links.mission_patch_small" class="emblem-lg" [alt]="m.mission_name" />
+      } @else {
+        <div class="emblem-empty">🚀</div>
+      }
+      <div class="panel-meta">
+        <h1 class="launch-title">Mission – {{ m.mission_name }}</h1>
+        <p><span class="field-label">Name:</span> {{ m.mission_name }}</p>
+        <p><span class="field-label">Launch Year:</span> {{ m.launch_year }}</p>
+        <p><span class="field-label">Flight Number:</span> #{{ m.flight_number }}</p>
+        <div class="outcome-pill" [class]="m.launch_success === true ? 'success' : m.launch_success === false ? 'failure' : 'unknown'">
+          @switch (m.launch_success) {
+            @case (true) { ✓ Successful Launch }
+            @case (false) { ✗ Launch Failed }
+            @default { ? Launch Status Unknown }
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h2 class="detail-heading">Rocket</h2>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="field-label">Name</span><span>{{ m.rocket.rocket_name }}</span></div>
+        <div class="spec-item"><span class="field-label">Type</span><span>{{ m.rocket.rocket_type }}</span></div>
+        <div class="spec-item"><span class="field-label">Rocket ID</span><span>{{ m.rocket.rocket_id }}</span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h2 class="detail-heading">Launch Site</h2>
+      <div class="spec-grid">
+        <div class="spec-item"><span class="field-label">Site</span><span>{{ m.launch_site.site_name_long || 'N/A' }}</span></div>
+        <div class="spec-item"><span class="field-label">Site ID</span><span>{{ m.launch_site.site_id || 'N/A' }}</span></div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h2 class="detail-heading">Mission IDs</h2>
+      @if (m.mission_id.length > 0) {
+        <div class="id-tags">
+          @for (id of m.mission_id; track id) {
+            <span class="id-chip">{{ id }}</span>
+          }
+        </div>
+      } @else {
+        <p class="muted">No mission IDs available</p>
+      }
+    </div>
+
+    @if (m.details) {
+      <div class="detail-section">
+        <h2 class="detail-heading">Launch Details</h2>
+        <p class="narrative">{{ m.details }}</p>
+      </div>
+    }
+
+    <div class="detail-section">
+      <h2 class="detail-heading">More Info on Launch Details</h2>
+      <div class="resource-links">
+        @if (m.links.article_link) {
+          <a [href]="m.links.article_link" target="_blank" class="ext-link">Article</a>
+        }
+        @if (m.links.wikipedia) {
+          <a [href]="m.links.wikipedia" target="_blank" class="ext-link">Wikipedia</a>
+        }
+        @if (m.links.video_link) {
+          <a [href]="m.links.video_link" target="_blank" class="ext-link">Video</a>
+        }
+      </div>
+    </div>
+  </div>
+}

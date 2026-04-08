@@ -1,0 +1,84 @@
+<div class="filter-header">
+  <h1 class="filter-title">Filter Missions by Year</h1>
+</div>
+
+<div class="search-controls">
+  <select [formControl]="yearControl" class="year-picker">
+    <option value=""> Select Launch Year </option>
+    @for (year of years; track year) {
+      <option [value]="year">{{ year }}</option>
+    }
+  </select>
+  <button class="run-search" (click)="search()" [disabled]="!yearControl.value">
+    Search
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Searching launches...</p>
+  </div>
+}
+
+@if (error()) {
+  <div class="fetch-error">⚠️ {{ error() }}</div>
+}
+
+@if (searched() && !loading() && !error()) {
+  <p class="result-tally">{{ missions().length }} mission(s) found in {{ yearControl.value }}</p>
+
+  @if (missions().length === 0) {
+    <div class="empty-notice">No missions found for this year.</div>
+  }
+
+  <div class="launch-list">
+    @for (mission of missions(); track mission.flight_number) {
+      <div class="launch-row" [routerLink]="['/missions', mission.flight_number]">
+        <div class="emblem-wrap">
+          @if (mission.links.mission_patch_small) {
+            <img [src]="mission.links.mission_patch_small" [alt]="mission.mission_name" class="emblem" />
+          } @else {
+            <div class="emblem-empty">🚀</div>
+          }
+        </div>
+
+        <div class="row-identity">
+          <div class="launch-name">{{ mission.mission_name }}</div>
+          <div class="flight-meta">#{{ mission.flight_number }} · {{ mission.launch_year }}</div>
+        </div>
+
+        <div class="row-divider"></div>
+
+        <div class="data-col">
+          <span class="data-label">Mission IDs</span>
+          <span class="data-val">{{ mission.mission_id.join(', ') || '–' }}</span>
+        </div>
+
+        <div class="row-divider"></div>
+
+        <div class="data-col">
+          <span class="data-label">Launch</span>
+          <span [class]="getStatusClass(mission.launch_success)">
+            @switch (mission.launch_success) {
+              @case (true) { Yes }
+              @case (false) { No }
+              @default { No Data }
+            }
+          </span>
+        </div>
+
+        <div class="data-col">
+          <span class="data-label">Landing</span>
+          <span [class]="getStatusClass(mission.land_success)">
+            @switch (mission.land_success) {
+              @case (true) { Yes }
+              @case (false) { No }
+              @default { No Data }
+            }
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+}
